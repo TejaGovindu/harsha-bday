@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Harsha 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      color: #fff;
+    }
+
+    .container {
+      margin-top: 15%;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Animated Landing Text */
+    .animated-text {
+      font-size: 40px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff4081, #ffeb3b, #4caf50, #2196f3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300%;
+      animation: gradientMove 5s infinite linear, fadeInDown 2s ease;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Button */
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    button:hover {
+      background: #e91e63;
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 5px #ff4081; }
+      50% { box-shadow: 0 0 20px #ff4081; }
+      100% { box-shadow: 0 0 5px #ff4081; }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Confetti Canvas */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Video */
+    .video-container {
+      margin: 30px auto;
+      max-width: 800px;
+    }
+    .video-container video,
+    .video-container iframe {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .video-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 42px 0;
+  overflow: hidden; /* hides overflow after rotation */
+}
+.video-section {
+  width: 100%;
+  height: 100vh;            /* full screen height */
+  margin: 0;                /* remove extra gap */
+  padding: 0;
+  overflow: hidden;         /* hide overflow */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.birthday-video {
+  height: 100vw;            /* fill screen width after rotation */
+  transform: rotate(90deg); /* rotate vertical → horizontal */
+  object-fit: cover;        /* crop perfectly */
+}
+
+
+.birthday-video {
+  height: 100vh;        /* fill the screen height */
+  transform: rotate(-90deg); /* rotate vertical → horizontal */
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  object-fit: cover;    /* keeps it filled nicely */
+}
+
+
+    /* Special Message */
+    .special-message {
+      margin: 30px auto;
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+      background: rgba(0,0,0,0.3);
+      padding: 25px;
+      border-radius: 20px;
+      width: 80%;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Photos Row */
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .photos img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .photos img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50% 50% 50% 50%;
+      animation: float 8s infinite ease-in;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <div class="container" id="welcome">
+    <h1 class="animated-text">🎁 A Special Gift Just for You, Harsha 🎁</h1>
+    <button onclick="openGift()">Open Gift</button>
+  </div>
+
+  <!-- Birthday Content -->
+  <div class="hidden" id="birthday">
+    <h1>🎉 Happy Birthday Harsha! 🎉</h1>
+    <h2>To my best friend Harsha — you’re not just a friend, you’re family.<br> Wishing you a birthday as amazing as your soul 💖🌟”
+<br>Your friendship is the gift that makes life beautiful. Happy Birthday, Harsha! 🎂✨”</h2>
+
+    <!-- Video Section -->
+   <!-- 🎥 Video Section -->
+<section class="video-section">
+  <video controls autoplay loop muted class="birthday-video">
+    <source src="WhatsApp Video 2025-08-30 at 22.30.17_9a1f0523.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</section>
+
+
+    <!-- Special Message -->
+    <div class="special-message">
+      Dear Harsha, 💙  
+      On this special day, I just want to say how much you mean to me.  
+      Thank you for always being there, for the laughter, and for the memories.  
+      You’re not just my best friend—you’re my brother for life.  
+      Wishing you endless happiness, success, and love ahead.  
+      <br><br> – Teja
+    </div>
+
+    <!-- 3 Photos -->
+    
+
+  <!-- Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:5%; background:#ff4081; animation-duration: 6s;"></div>
+  <div class="balloon" style="left:15%; background:#ffeb3b; animation-duration: 9s;"></div>
+  <div class="balloon" style="left:30%; background:#4caf50; animation-duration: 7s;"></div>
+  <div class="balloon" style="left:50%; background:#2196f3; animation-duration: 8s;"></div>
+  <div class="balloon" style="left:70%; background:#9c27b0; animation-duration: 10s;"></div>
+  <div class="balloon" style="left:85%; background:#ff5722; animation-duration: 7s;"></div>
+
+  <script>
+    function openGift() {
+      document.getElementById('welcome').style.display = 'none';
+      document.getElementById('birthday').classList.remove('hidden');
+      startConfetti();
+    }
+
+    // 🎊 Confetti Effect
+    const confettiCanvas = document.getElementById("confetti");
+    const ctx = confettiCanvas.getContext("2d");
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+
+    let confettiPieces = [];
+
+    function ConfettiPiece() {
+      this.x = Math.random() * confettiCanvas.width;
+      this.y = Math.random() * confettiCanvas.height - confettiCanvas.height;
+      this.size = Math.random() * 8 + 4;
+      this.speed = Math.random() * 3 + 2;
+      this.color = "hsl(" + Math.random() * 360 + ",100%,50%)";
+    }
+
+    function startConfetti() {
+      for (let i = 0; i < 200; i++) {
+        confettiPieces.push(new ConfettiPiece());
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach((c) => {
+        c.y += c.speed;
+        if (c.y > confettiCanvas.height) {
+          c.y = -c.size;
+        }
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.size, c.size);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+  </script>
+</body>
+</html>
